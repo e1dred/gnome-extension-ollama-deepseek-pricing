@@ -1,6 +1,13 @@
 /* SPDX-License-Identifier: GPL-2.0-or-later */
 
-/* Keep these colors in sync with src/colors.ts and the SVG fills. */
+/*
+ * Colors: blue #3584E4 for off-peak, orange #E66100 for peak.
+ * Keep them in sync with src/colors.ts and the SVG fills.
+ *
+ * The ollama-ds- prefix keeps these rules from colliding with the DeepSeek
+ * extension's stylesheet: GNOME Shell loads every extension stylesheet into
+ * one shared theme, so identical class names would fight.
+ */
 .ollama-ds-panel-stack {
   spacing: 1px;
 }
