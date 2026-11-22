@@ -6,6 +6,8 @@
 
 GNOME Shell extension that shows whether **Ollama Cloud's DeepSeek pricing** is currently **off-peak** or **peak**, with a countdown to the next change, a 24-hour timeline and the official prices per million tokens.
 
+It is a separate extension because Ollama Cloud's peak hours for DeepSeek models are not the same as DeepSeek's own API: Ollama charges peak rates 12:00–18:00 UTC on weekdays, while DeepSeek's API is at peak 01:00–04:00 and 06:00–10:00 UTC on weekdays. If you call DeepSeek directly, use the original [DeepSeek Pricing](https://github.com/Alarez777/gnome-extension-deepseek-pricing) extension instead (or run both side by side).
+
 - Custom whale in the panel: blue (`#3584E4`) when off-peak, orange (`#E66100`) when peak.
 - Thin underline that fills as the current period progresses; when the status or countdown is shown, it stretches under the text.
 - Click to see status, countdown, 24-hour timeline, current/alternate prices and upcoming periods with their range (the current one is highlighted).

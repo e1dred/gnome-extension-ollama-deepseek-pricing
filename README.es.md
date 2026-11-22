@@ -6,6 +6,8 @@
 
 Extensión de GNOME Shell que muestra si los precios de los modelos DeepSeek de **Ollama Cloud** están ahora en **tarifa valle** o **pico**, con una cuenta atrás al siguiente cambio, un timeline de las próximas 24 horas y las tarifas oficiales por millón de tokens.
 
+Es una extensión aparte porque el horario pico de Ollama Cloud para los modelos DeepSeek no es el mismo que el de la API de DeepSeek: Ollama cobra tarifa pico de 12:00 a 18:00 UTC entre semana, mientras que la API de DeepSeek está en pico de 01:00 a 04:00 y de 06:00 a 10:00 UTC entre semana. Si usas DeepSeek directamente, usa la extensión original [DeepSeek Pricing](https://github.com/Alarez777/gnome-extension-deepseek-pricing) (o las dos a la vez).
+
 - Ballena propia en el panel: azul (`#3584E4`) cuando es valle, naranja (`#E66100`) cuando es pico.
 - Subrayado fino que se llena a medida que avanza el tramo actual; si se muestra estado o cuenta atrás, se estira debajo del texto.
 - Click para ver estado, cuenta atrás, timeline de 24 h, precios actuales/alternos y los próximos tramos con su rango (el actual marcado).
