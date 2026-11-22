@@ -4,8 +4,8 @@
  * Keep these in sync with the `.cheap` / `.peak` rules in stylesheet.css and
  * with the fills of icons/whale-cheap.svg and icons/whale-peak.svg.
  */
-export const CHEAP_COLOR = '#2EC27E';
-export const PEAK_COLOR = '#E5A50A';
+export const CHEAP_COLOR = '#3584E4';
+export const PEAK_COLOR = '#E66100';
 
 export interface Rgba {
   r: number;

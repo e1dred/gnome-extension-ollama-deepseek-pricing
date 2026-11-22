@@ -1,77 +1,77 @@
 /* SPDX-License-Identifier: GPL-2.0-or-later */
 
 /* Keep these colors in sync with src/colors.ts and the SVG fills. */
-.deepseek-panel-stack {
+.ollama-ds-panel-stack {
   spacing: 1px;
 }
 
-.deepseek-panel-content {
+.ollama-ds-panel-content {
   spacing: 5px;
   padding: 0 2px;
 }
 
-.deepseek-panel-label {
+.ollama-ds-panel-label {
   font-size: 0.9em;
   font-weight: 600;
 }
 
-.deepseek-progress-track {
+.ollama-ds-progress-track {
   margin: 0 2px;
   background-color: #4a4a4a;
   border-radius: 1px;
 }
 
-.deepseek-progress-fill {
+.ollama-ds-progress-fill {
   border-radius: 1px;
 }
 
-.deepseek-progress-fill.cheap {
-  background-color: #2ec27e;
+.ollama-ds-progress-fill.cheap {
+  background-color: #3584e4;
 }
 
-.deepseek-progress-fill.peak {
-  background-color: #e5a50a;
+.ollama-ds-progress-fill.peak {
+  background-color: #e66100;
 }
 
-.deepseek-popup {
+.ollama-ds-popup {
   spacing: 8px;
 }
 
-.deepseek-header {
+.ollama-ds-header {
   spacing: 7px;
 }
 
-.deepseek-title {
+.ollama-ds-title {
   font-size: 1.05em;
   font-weight: 700;
 }
 
-.deepseek-dot {
+.ollama-ds-dot {
   border-radius: 5px;
 }
 
-.deepseek-dot.cheap {
-  background-color: #2ec27e;
+.ollama-ds-dot.cheap {
+  background-color: #3584e4;
 }
 
-.deepseek-dot.peak {
-  background-color: #e5a50a;
+.ollama-ds-dot.peak {
+  background-color: #e66100;
 }
 
-.deepseek-countdown {
+.ollama-ds-countdown {
   font-weight: 600;
 }
 
-.deepseek-dim {
+.ollama-ds-dim {
   font-size: 0.85em;
 }
 
-.deepseek-timeline {
+.ollama-ds-timeline {
   width: 320px;
   height: 18px;
 }
 
-.deepseek-timeline-tooltip {
+.ollama-ds-timeline-tooltip {
   background-color: rgba(0, 0, 0, 0.88);
   color: #ffffff;
   border: 1px solid rgba(255, 255, 255, 0.16);
@@ -80,82 +80,82 @@
   font-size: 0.85em;
 }
 
-.deepseek-axis {
+.ollama-ds-axis {
   spacing: 4px;
   margin-top: 1px;
 }
 
-.deepseek-axis .deepseek-dim {
+.ollama-ds-axis .ollama-ds-dim {
   font-size: 0.8em;
 }
 
-.deepseek-legend {
+.ollama-ds-legend {
   spacing: 14px;
 }
 
-.deepseek-legend-item {
+.ollama-ds-legend-item {
   spacing: 5px;
 }
 
-.deepseek-legend-dot {
+.ollama-ds-legend-dot {
   border-radius: 4px;
 }
 
-.deepseek-legend-dot.cheap {
-  background-color: #2ec27e;
+.ollama-ds-legend-dot.cheap {
+  background-color: #3584e4;
 }
 
-.deepseek-legend-dot.peak {
-  background-color: #e5a50a;
+.ollama-ds-legend-dot.peak {
+  background-color: #e66100;
 }
 
-.deepseek-prices {
+.ollama-ds-prices {
   spacing: 4px;
   margin-top: 4px;
 }
 
-.deepseek-upcoming {
+.ollama-ds-upcoming {
   spacing: 5px;
   margin-top: 2px;
 }
 
-.deepseek-upcoming-row {
+.ollama-ds-upcoming-row {
   spacing: 6px;
 }
 
-.deepseek-upcoming-time {
+.ollama-ds-upcoming-time {
   font-size: 0.9em;
 }
 
-.deepseek-model-row {
+.ollama-ds-model-row {
   spacing: 6px;
 }
 
-.deepseek-model {
+.ollama-ds-model {
   font-weight: 600;
 }
 
-.deepseek-price-row {
+.ollama-ds-price-row {
   spacing: 8px;
 }
 
-.deepseek-price {
+.ollama-ds-price {
   width: 64px;
   font-size: 0.9em;
 }
 
-.deepseek-price-head {
+.ollama-ds-price-head {
   width: 64px;
   font-size: 0.8em;
   font-weight: 600;
 }
 
-.deepseek-warning {
+.ollama-ds-warning {
   width: 320px;
   font-size: 0.8em;
-  color: #e5a50a;
+  color: #e66100;
 }
 
-.deepseek-data {
+.ollama-ds-data {
   width: 320px;
 }

@@ -5,7 +5,7 @@ import { Extension } from 'resource:///org/gnome/shell/extensions/extension.js';
 
 import { IndicatorController } from './indicator.js';
 
-export default class DeepSeekPricingExtension extends Extension {
+export default class OllamaDeepSeekPricingExtension extends Extension {
   private _indicator: IndicatorController | null = null;
 
   enable(): void {

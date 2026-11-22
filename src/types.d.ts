@@ -2,7 +2,7 @@
 
 export type Tier = 'peak' | 'offpeak';
 
-export type Reason = 'peak-hours' | 'off-hours' | 'weekend' | 'holiday';
+export type Reason = 'peak-hours' | 'off-hours' | 'weekend';
 
 export type ModelId = 'flash' | 'pro';
 
@@ -41,8 +41,6 @@ export interface Status {
   nextChangeMs: number | null;
   /** Contiguous segments covering [nowMs, nowMs + horizon]. */
   segments: Segment[];
-  /** Years in the horizon for which no holiday calendar is bundled. */
-  missingHolidayYears: number[];
 }
 
 export interface PriceRow {
@@ -54,9 +52,7 @@ export interface PriceRow {
 
 export interface ModelPrices {
   id: ModelId;
-  /** API model name, e.g. "deepseek-flash". */
+  /** Ollama Cloud model name, e.g. "deepseek-v4.1-flash". */
   name: string;
-  /** Snapshot name from the pricing page. */
-  version: string;
   rows: PriceRow[];
 }

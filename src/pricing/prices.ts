@@ -9,17 +9,16 @@ import type {
 } from '../types.js';
 
 /**
- * Official DeepSeek API rates, USD per 1M tokens.
+ * Ollama Cloud rates for its DeepSeek models, USD per 1M tokens.
  *
- * Peak hours are 01:00-04:00 and 06:00-10:00 UTC, Monday to Friday,
- * excluding Chinese public holidays. Off-peak rates are exactly half of the
- * peak rates.
+ * Peak hours are 12:00-18:00 UTC, Monday to Friday. Weekends are off-peak
+ * all day. Off-peak rates are exactly half of the peak rates.
  *
- * Source: https://api-docs.deepseek.com/quick_start/pricing
- * Prices changed on 2026-08-16; PRICES_AS_OF is the last verification date.
- * Update this file (and PRICES_AS_OF) when DeepSeek changes its rates.
+ * Source: https://ollama.com/pricing
+ * PRICES_AS_OF is the last verification date.
+ * Update this file (and PRICES_AS_OF) when Ollama changes its rates.
  */
-export const PRICES_AS_OF = '2026-10-29';
+export const PRICES_AS_OF = '2026-11-20';
 
 export const OFFPEAK_DISCOUNT_PERCENT = 50;
 
@@ -38,8 +37,7 @@ function row(
 export const MODELS: Readonly<Record<ModelId, ModelPrices>> = {
   flash: {
     id: 'flash',
-    name: 'deepseek-flash',
-    version: 'DeepSeek-V4.1-Flash-1017',
+    name: 'deepseek-v4.1-flash',
     rows: [
       row('cacheHit', 6_000, 3),
       row('cacheMiss', 300_000, 2),
@@ -49,7 +47,6 @@ export const MODELS: Readonly<Record<ModelId, ModelPrices>> = {
   pro: {
     id: 'pro',
     name: 'deepseek-v4-pro',
-    version: 'DeepSeek-V4-Pro-0813',
     rows: [
       row('cacheHit', 44_000, 3),
       row('cacheMiss', 1_320_000, 2),

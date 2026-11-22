@@ -1,16 +1,8 @@
 {
-  "name": "gnome-extension-deepseek-pricing",
+  "name": "gnome-extension-ollama-deepseek-pricing",
   "version": "0.1.1",
-  "description": "GNOME Shell extension showing DeepSeek API peak/off-peak pricing",
+  "description": "GNOME Shell extension showing Ollama Cloud peak/off-peak pricing for DeepSeek models",
   "private": true,
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/Alarez777/gnome-extension-deepseek-pricing.git"
-  },
-  "bugs": {
-    "url": "https://github.com/Alarez777/gnome-extension-deepseek-pricing/issues"
-  },
-  "homepage": "https://github.com/Alarez777/gnome-extension-deepseek-pricing#readme",
   "type": "module",
   "license": "GPL-2.0-or-later",
   "scripts": {

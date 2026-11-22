@@ -64,14 +64,14 @@ export class Timeline {
     });
 
     this._area = new St.DrawingArea({
-      style_class: 'deepseek-timeline',
+      style_class: 'ollama-ds-timeline',
       width: WIDTH,
       height: HEIGHT,
       reactive: false,
     });
 
     this._tooltip = new St.Label({
-      style_class: 'deepseek-timeline-tooltip',
+      style_class: 'ollama-ds-timeline-tooltip',
       visible: false,
       reactive: false,
     });

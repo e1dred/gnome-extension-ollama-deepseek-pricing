@@ -1,5 +1,5 @@
-UUID := deepseek-pricing@alarez777.github.io
-NAME := deepseek-pricing
+UUID := ollama-deepseek-pricing@local
+NAME := ollama-deepseek-pricing
 DIST := dist
 EXTENSIONS_DIR := $(HOME)/.local/share/gnome-shell/extensions
 EXT_DIR := $(EXTENSIONS_DIR)/$(UUID)

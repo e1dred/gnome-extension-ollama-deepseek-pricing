@@ -1,27 +1,21 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 
 import type { Segment, Status, Tier, TierInfo } from '../types.js';
-import { isChineseHoliday, yearsWithData } from './holidays.js';
 
 export const HOUR_MS = 3_600_000;
 export const DAY_MS = 86_400_000;
 export const DEFAULT_HORIZON_MS = DAY_MS;
 
 /**
- * Peak windows in UTC. End is exclusive: 04:00 and 10:00 UTC are off-peak.
- * Monday to Friday only; weekends and Chinese public holidays are off-peak.
+ * Peak window in UTC. End is exclusive: 18:00 UTC is off-peak.
+ * Monday to Friday only; weekends are off-peak all day.
  */
 export const PEAK_WINDOWS_UTC: readonly (readonly [number, number])[] = [
-  [1, 4],
-  [6, 10],
+  [12, 18],
 ];
 
 /** Upper bound for boundary scans (14 days). */
 const MAX_SCAN_HOURS = 14 * 24;
-
-export function toUtcDateKey(ms: number): string {
-  return new Date(ms).toISOString().slice(0, 10);
-}
 
 export function tierAt(ms: number): TierInfo {
   const date = new Date(ms);
@@ -29,9 +23,6 @@ export function tierAt(ms: number): TierInfo {
 
   if (day === 0 || day === 6)
     return { tier: 'offpeak', reason: 'weekend' };
-
-  if (isChineseHoliday(toUtcDateKey(ms)))
-    return { tier: 'offpeak', reason: 'holiday' };
 
   const hour = date.getUTCHours();
   for (const [start, end] of PEAK_WINDOWS_UTC) {
@@ -143,7 +134,7 @@ export function previousChangeAt(ms: number): number {
 /**
  * Contiguous segments covering [ms, ms + horizonMs], clipped to that range.
  * The first segment always starts at `ms`, so the UI never has to know the
- * peak/weekend/holiday rules.
+ * peak/weekend rules.
  */
 export function buildSegments(
   ms: number,
@@ -177,21 +168,6 @@ export function buildSegments(
   return segments;
 }
 
-const HOLIDAY_YEARS = new Set<number>(yearsWithData());
-
-function missingHolidayYears(fromMs: number, toMs: number): number[] {
-  const first = new Date(fromMs).getUTCFullYear();
-  const last = new Date(toMs).getUTCFullYear();
-  const missing: number[] = [];
-
-  for (let year = first; year <= last; year++) {
-    if (!HOLIDAY_YEARS.has(year))
-      missing.push(year);
-  }
-
-  return missing;
-}
-
 /** Segment active at `timeMs`, or the last one for times past the horizon. */
 export function segmentAtTime(
   segments: Segment[],
@@ -219,8 +195,5 @@ export function getStatus(
     currentStartMs,
     nextChangeMs,
     segments: buildSegments(ms, horizonMs),
-    missingHolidayYears: missingHolidayYears(ms, ms + horizonMs),
   };
 }
-
-

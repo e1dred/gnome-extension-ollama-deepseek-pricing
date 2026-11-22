@@ -5,6 +5,7 @@ import test from 'node:test';
 
 import {
   MODELS,
+  PRICES_AS_OF,
   formatMicroUsd,
   getModel,
   priceFor,
@@ -31,6 +32,12 @@ test('off-peak is exactly half of peak for every row', () => {
     for (const row of model.rows)
       assert.equal(row.microUsd.offpeak * 2, row.microUsd.peak);
   }
+});
+
+test('uses the Ollama Cloud model names and price date', () => {
+  assert.equal(PRICES_AS_OF, '2026-11-20');
+  assert.equal(getModel('flash').name, 'deepseek-v4.1-flash');
+  assert.equal(getModel('pro').name, 'deepseek-v4-pro');
 });
 
 test('looks up official rates', () => {

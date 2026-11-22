@@ -34,7 +34,7 @@ import {
   getModel,
 } from './pricing/prices.js';
 
-const PRICING_URL = 'https://api-docs.deepseek.com/quick_start/pricing';
+const PRICING_URL = 'https://ollama.com/pricing';
 const UPCOMING_COUNT = 5;
 const PERIOD_COUNT = UPCOMING_COUNT + 1;
 
@@ -81,12 +81,10 @@ export class PricingMenu {
   private readonly _legendCheap: St.Label;
   private readonly _legendExpensive: St.Label;
   private readonly _modelName: St.Label;
-  private readonly _modelVersion: St.Label;
   private readonly _unit: St.Label;
   private readonly _nowHeader: St.Label;
   private readonly _nextHeader: St.Label;
   private readonly _upcomingTitle: St.Label;
-  private readonly _warning: St.Label;
   private readonly _data: St.Label;
   private readonly _prefsItem: PopupMenu.PopupMenuItem;
   private readonly _linkItem: PopupMenu.PopupMenuItem;
@@ -108,26 +106,26 @@ export class PricingMenu {
       reactive: false,
       can_focus: false,
     });
-    item.style_class = 'deepseek-popup-item';
+    item.style_class = 'ollama-ds-popup-item';
 
     const box = new St.BoxLayout({
       orientation: Clutter.Orientation.VERTICAL,
-      style_class: 'deepseek-popup',
+      style_class: 'ollama-ds-popup',
       x_expand: true,
     });
     item.add_child(box);
 
     // Header -----------------------------------------------------------------
-    const header = new St.BoxLayout({ style_class: 'deepseek-header' });
+    const header = new St.BoxLayout({ style_class: 'ollama-ds-header' });
     this._dot = new St.Widget({
-      style_class: 'deepseek-dot cheap',
+      style_class: 'ollama-ds-dot cheap',
       width: 10,
       height: 10,
       x_align: Clutter.ActorAlign.CENTER,
       y_align: Clutter.ActorAlign.CENTER,
     });
-    this._title = new St.Label({ style_class: 'deepseek-title' });
-    this._discount = new St.Label({ style_class: 'deepseek-dim' });
+    this._title = new St.Label({ style_class: 'ollama-ds-title' });
+    this._discount = new St.Label({ style_class: 'ollama-ds-dim' });
     this._discount.opacity = 170;
     header.add_child(this._dot);
     header.add_child(this._title);
@@ -136,11 +134,11 @@ export class PricingMenu {
 
     // Countdown --------------------------------------------------------------
     this._countdown = new St.Label({
-      style_class: 'deepseek-countdown',
+      style_class: 'ollama-ds-countdown',
       x_expand: true,
     });
     this._nextWhen = new St.Label({
-      style_class: 'deepseek-dim',
+      style_class: 'ollama-ds-dim',
       x_expand: true,
     });
     this._nextWhen.opacity = 170;
@@ -151,15 +149,15 @@ export class PricingMenu {
     this._timeline = new Timeline();
     box.add_child(this._timeline.actor);
 
-    const axis = new St.BoxLayout({ style_class: 'deepseek-axis' });
+    const axis = new St.BoxLayout({ style_class: 'ollama-ds-axis' });
     this._axisNow = new St.Label({
       text: _('now'),
-      style_class: 'deepseek-dim',
+      style_class: 'ollama-ds-dim',
       x_expand: true,
     });
     this._axisEnd = new St.Label({
       text: _('in 24 h'),
-      style_class: 'deepseek-dim',
+      style_class: 'ollama-ds-dim',
     });
     this._axisNow.opacity = 160;
     this._axisEnd.opacity = 160;
@@ -167,7 +165,7 @@ export class PricingMenu {
     axis.add_child(this._axisEnd);
     box.add_child(axis);
 
-    const legend = new St.BoxLayout({ style_class: 'deepseek-legend' });
+    const legend = new St.BoxLayout({ style_class: 'ollama-ds-legend' });
     this._legendCheap = this._legendItem(legend, 'cheap');
     this._legendExpensive = this._legendItem(legend, 'peak');
     box.add_child(legend);
@@ -175,39 +173,36 @@ export class PricingMenu {
     // Prices -----------------------------------------------------------------
     const prices = new St.BoxLayout({
       orientation: Clutter.Orientation.VERTICAL,
-      style_class: 'deepseek-prices',
+      style_class: 'ollama-ds-prices',
       x_expand: true,
     });
 
-    const modelRow = new St.BoxLayout({ style_class: 'deepseek-model-row' });
+    const modelRow = new St.BoxLayout({ style_class: 'ollama-ds-model-row' });
     this._modelName = new St.Label({
-      style_class: 'deepseek-model',
+      style_class: 'ollama-ds-model',
       x_expand: true,
     });
-    this._modelVersion = new St.Label({ style_class: 'deepseek-dim' });
-    this._modelVersion.opacity = 160;
     modelRow.add_child(this._modelName);
-    modelRow.add_child(this._modelVersion);
     prices.add_child(modelRow);
 
     this._unit = new St.Label({
       text: _('USD per 1M tokens'),
-      style_class: 'deepseek-dim',
+      style_class: 'ollama-ds-dim',
     });
     this._unit.opacity = 160;
     prices.add_child(this._unit);
 
     const priceHeader = new St.BoxLayout({
-      style_class: 'deepseek-price-row',
+      style_class: 'ollama-ds-price-row',
     });
     priceHeader.add_child(new St.Label({ text: '', x_expand: true }));
     this._nowHeader = new St.Label({
       text: _('Now'),
-      style_class: 'deepseek-price-head',
+      style_class: 'ollama-ds-price-head',
     });
     this._nextHeader = new St.Label({
       text: '',
-      style_class: 'deepseek-price-head',
+      style_class: 'ollama-ds-price-head',
     });
     this._nowHeader.clutter_text.set_line_alignment(Pango.Alignment.RIGHT);
     this._nextHeader.clutter_text.set_line_alignment(Pango.Alignment.RIGHT);
@@ -216,7 +211,7 @@ export class PricingMenu {
     prices.add_child(priceHeader);
 
     for (const priceRow of MODELS.flash.rows) {
-      const line = new St.BoxLayout({ style_class: 'deepseek-price-row' });
+      const line = new St.BoxLayout({ style_class: 'ollama-ds-price-row' });
       const name = new St.Label({
         text: _(ROW_LABEL_KEYS[priceRow.id]),
         x_expand: true,
@@ -236,26 +231,26 @@ export class PricingMenu {
     // Upcoming changes -------------------------------------------------------
     const upcoming = new St.BoxLayout({
       orientation: Clutter.Orientation.VERTICAL,
-      style_class: 'deepseek-upcoming',
+      style_class: 'ollama-ds-upcoming',
       x_expand: true,
     });
     this._upcomingTitle = new St.Label({
       text: _('Pricing periods'),
-      style_class: 'deepseek-dim',
+      style_class: 'ollama-ds-dim',
     });
     this._upcomingTitle.opacity = 170;
     upcoming.add_child(this._upcomingTitle);
 
     for (let i = 0; i < PERIOD_COUNT; i++) {
-      const row = new St.BoxLayout({ style_class: 'deepseek-upcoming-row' });
+      const row = new St.BoxLayout({ style_class: 'ollama-ds-upcoming-row' });
       const dot = new St.Widget({
-        style_class: 'deepseek-legend-dot cheap',
+        style_class: 'ollama-ds-legend-dot cheap',
         width: 8,
         height: 8,
         y_align: Clutter.ActorAlign.CENTER,
       });
       const time = new St.Label({
-        style_class: 'deepseek-upcoming-time',
+        style_class: 'ollama-ds-upcoming-time',
         x_expand: true,
       });
       row.add_child(dot);
@@ -267,16 +262,8 @@ export class PricingMenu {
     box.add_child(upcoming);
 
     // Footer -----------------------------------------------------------------
-    this._warning = new St.Label({
-      style_class: 'deepseek-warning',
-      visible: false,
-      x_expand: true,
-    });
-    this._warning.clutter_text.line_wrap = true;
-    box.add_child(this._warning);
-
     this._data = new St.Label({
-      style_class: 'deepseek-dim deepseek-data',
+      style_class: 'ollama-ds-dim ollama-ds-data',
       x_expand: true,
     });
     this._data.clutter_text.line_wrap = true;
@@ -333,7 +320,7 @@ export class PricingMenu {
     const tier = status.current.tier;
     const nextTier: Tier = tier === 'peak' ? 'offpeak' : 'peak';
 
-    this._dot.style_class = `deepseek-dot ${tier === 'peak' ? 'peak' : 'cheap'}`;
+    this._dot.style_class = `ollama-ds-dot ${tier === 'peak' ? 'peak' : 'cheap'}`;
     this._title.set_text(
       tier === 'peak' ? terms.expensiveTitle : terms.cheapTitle,
     );
@@ -347,7 +334,6 @@ export class PricingMenu {
     this._legendExpensive.set_text(terms.expensiveLower);
 
     this._modelName.set_text(model.name);
-    this._modelVersion.set_text(model.version);
     this._nowHeader.set_text(_('Now'));
     this._nextHeader.set_text(tier === 'peak' ? terms.cheap : terms.expensive);
 
@@ -371,19 +357,8 @@ export class PricingMenu {
       );
     }
 
-    if (status.missingHolidayYears.length > 0) {
-      this._warning.set_text(
-        `${_('Holiday calendar missing for')} ${status.missingHolidayYears.join(', ')}. ` +
-          _('Only weekends have reduced pricing.'),
-      );
-      this._warning.visible = true;
-    } else {
-      this._warning.set_text('');
-      this._warning.visible = false;
-    }
-
     this._data.set_text(
-      `${_('Prices as of')} ${PRICES_AS_OF} · ${_('official DeepSeek rates')}`,
+      `${_('Prices as of')} ${PRICES_AS_OF} · ${_('official Ollama Cloud rates')}`,
     );
 
     this._timeline.setStatus(
@@ -401,7 +376,7 @@ export class PricingMenu {
       if (!period)
         continue;
       entry.dot.style_class =
-        `deepseek-legend-dot ${period.tier === 'peak' ? 'peak' : 'cheap'}`;
+        `ollama-ds-legend-dot ${period.tier === 'peak' ? 'peak' : 'cheap'}`;
       entry.time.set_text(this._periodLabel(period));
     }
 
@@ -476,14 +451,14 @@ export class PricingMenu {
     container: St.BoxLayout,
     styleClass: string,
   ): St.Label {
-    const box = new St.BoxLayout({ style_class: 'deepseek-legend-item' });
+    const box = new St.BoxLayout({ style_class: 'ollama-ds-legend-item' });
     const dot = new St.Widget({
-      style_class: `deepseek-legend-dot ${styleClass}`,
+      style_class: `ollama-ds-legend-dot ${styleClass}`,
       width: 8,
       height: 8,
       y_align: Clutter.ActorAlign.CENTER,
     });
-    const label = new St.Label({ text: '', style_class: 'deepseek-dim' });
+    const label = new St.Label({ text: '', style_class: 'ollama-ds-dim' });
     label.opacity = 170;
     box.add_child(dot);
     box.add_child(label);
@@ -492,7 +467,7 @@ export class PricingMenu {
   }
 
   private _priceLabel(): St.Label {
-    const label = new St.Label({ style_class: 'deepseek-price' });
+    const label = new St.Label({ style_class: 'ollama-ds-price' });
     label.clutter_text.set_line_alignment(Pango.Alignment.RIGHT);
     return label;
   }
@@ -502,6 +477,6 @@ function openUri(uri: string): void {
   try {
     Gio.AppInfo.launch_default_for_uri(uri, null);
   } catch (e) {
-    logError(e as Error, 'DeepSeek Pricing: failed to open pricing page');
+    logError(e as Error, 'Ollama DeepSeek Pricing: failed to open pricing page');
   }
 }

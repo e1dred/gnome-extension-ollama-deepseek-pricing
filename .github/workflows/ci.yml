@@ -62,5 +62,5 @@ jobs:
       - name: Upload package
         uses: actions/upload-artifact@v4
         with:
-          name: deepseek-pricing
-          path: deepseek-pricing.zip
+          name: ollama-deepseek-pricing
+          path: ollama-deepseek-pricing.zip

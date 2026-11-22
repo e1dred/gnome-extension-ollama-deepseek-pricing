@@ -12,7 +12,7 @@ set -euo pipefail
 
 SCRIPT_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 ROOT_DIR=$(cd "$SCRIPT_DIR/.." && pwd)
-ZIP=${1:-"$ROOT_DIR/deepseek-pricing.zip"}
+ZIP=${1:-"$ROOT_DIR/ollama-deepseek-pricing.zip"}
 TEST_SCRIPT="$ROOT_DIR/tests/shell/extension.js"
 
 if [[ ! -f "$ZIP" ]]; then
@@ -34,7 +34,7 @@ SHELL_MAJOR=${SHELL_VERSION%%.*}
 UUID=$(python3 -c 'import json, sys; print(json.load(open(sys.argv[1]))["uuid"])' \
   "$ROOT_DIR/metadata.json")
 
-TMP_DIR=$(mktemp -d "${TMPDIR:-/tmp}/deepseek-pricing-shell-test.XXXXXX")
+TMP_DIR=$(mktemp -d "${TMPDIR:-/tmp}/ollama-deepseek-pricing-shell-test.XXXXXX")
 trap 'rm -rf "$TMP_DIR"' EXIT
 
 mkdir -p "$TMP_DIR/bin" "$TMP_DIR/run" \

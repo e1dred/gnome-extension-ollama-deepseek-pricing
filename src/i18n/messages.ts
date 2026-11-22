@@ -35,19 +35,17 @@ export const EN = {
   'No upcoming change': 'No upcoming change',
   'Pricing periods': 'Pricing periods',
   current: 'current',
-  'Holiday calendar missing for': 'Holiday calendar missing for',
-  'Only weekends have reduced pricing.': 'Only weekends have reduced pricing.',
   'Prices as of': 'Prices as of',
-  'official DeepSeek rates': 'official DeepSeek rates',
+  'official Ollama Cloud rates': 'official Ollama Cloud rates',
   'Peak hours': 'Peak hours',
   General: 'General',
   Panel: 'Panel',
-  'How the current DeepSeek price tier is shown in the top bar.':
-    'How the current DeepSeek price tier is shown in the top bar.',
+  'How the current Ollama Cloud price tier is shown in the top bar.':
+    'How the current Ollama Cloud price tier is shown in the top bar.',
   Model: 'Model',
   'Rates shown in the popup menu': 'Rates shown in the popup menu',
-  'DeepSeek Flash': 'DeepSeek Flash',
-  'DeepSeek Pro': 'DeepSeek Pro',
+  'deepseek-v4.1-flash': 'deepseek-v4.1-flash',
+  'deepseek-v4-pro': 'deepseek-v4-pro',
   Display: 'Display',
   'Choose how much information to show next to the icon':
     'Choose how much information to show next to the icon',
@@ -68,22 +66,19 @@ export const EN = {
   'Fills as the current price period elapses':
     'Fills as the current price period elapses',
   Data: 'Data',
-  'Dates of the bundled rates and holiday calendar.':
-    'Dates of the bundled rates and holiday calendar.',
+  'Dates of the bundled rates.': 'Dates of the bundled rates.',
   Prices: 'Prices',
   'As of': 'As of',
-  'Chinese public holidays': 'Chinese public holidays',
-  updated: 'updated',
   Open: 'Open',
   About: 'About',
   Disclaimer: 'Disclaimer',
-  'Not affiliated with or endorsed by DeepSeek.':
-    'Not affiliated with or endorsed by DeepSeek.',
+  'Not affiliated with or endorsed by Ollama or DeepSeek.':
+    'Not affiliated with or endorsed by Ollama or DeepSeek.',
   'Rest of the day': 'Rest of the day',
-  '01:00–04:00 and 06:00–10:00 UTC, Monday to Friday, excluding Chinese public holidays.':
-    '01:00–04:00 and 06:00–10:00 UTC, Monday to Friday, excluding Chinese public holidays.',
-  'All other hours, including weekends and Chinese public holidays.':
-    'All other hours, including weekends and Chinese public holidays.',
+  '12:00–18:00 UTC, Monday to Friday.':
+    '12:00–18:00 UTC, Monday to Friday.',
+  'All other hours, including weekends.':
+    'All other hours, including weekends.',
   Language: 'Language',
   'Language and region': 'Language and region',
   'Changes the language of the panel, menu and preferences':
@@ -131,20 +126,17 @@ export const ES: Record<MessageKey, string> = {
   'No upcoming change': 'Sin cambios próximos',
   'Pricing periods': 'Periodos de precio',
   current: 'actual',
-  'Holiday calendar missing for': 'Falta el calendario de feriados de',
-  'Only weekends have reduced pricing.':
-    'Solo los fines de semana tienen tarifa reducida.',
   'Prices as of': 'Precios al',
-  'official DeepSeek rates': 'tarifas oficiales de DeepSeek',
+  'official Ollama Cloud rates': 'tarifas oficiales de Ollama Cloud',
   'Peak hours': 'Horas pico',
   General: 'General',
   Panel: 'Panel',
-  'How the current DeepSeek price tier is shown in the top bar.':
-    'Cómo se muestra el tramo de precios actual de DeepSeek en la barra superior.',
+  'How the current Ollama Cloud price tier is shown in the top bar.':
+    'Cómo se muestra el tramo de precios actual de Ollama Cloud en la barra superior.',
   Model: 'Modelo',
   'Rates shown in the popup menu': 'Tarifas que se muestran en el menú',
-  'DeepSeek Flash': 'DeepSeek Flash',
-  'DeepSeek Pro': 'DeepSeek Pro',
+  'deepseek-v4.1-flash': 'deepseek-v4.1-flash',
+  'deepseek-v4-pro': 'deepseek-v4-pro',
   Display: 'Visualización',
   'Choose how much information to show next to the icon':
     'Elige cuánta información mostrar junto al icono',
@@ -165,22 +157,19 @@ export const ES: Record<MessageKey, string> = {
   'Fills as the current price period elapses':
     'Se llena a medida que transcurre el periodo de precio actual',
   Data: 'Datos',
-  'Dates of the bundled rates and holiday calendar.':
-    'Fechas de las tarifas y del calendario de feriados incluidos.',
+  'Dates of the bundled rates.': 'Fechas de las tarifas incluidas.',
   Prices: 'Precios',
   'As of': 'Al',
-  'Chinese public holidays': 'Feriados públicos chinos',
-  updated: 'actualizado',
   Open: 'Abrir',
   About: 'Acerca de',
   Disclaimer: 'Aviso',
-  'Not affiliated with or endorsed by DeepSeek.':
-    'No está afiliado a DeepSeek ni cuenta con su respaldo.',
+  'Not affiliated with or endorsed by Ollama or DeepSeek.':
+    'No está afiliado a Ollama ni a DeepSeek, ni cuenta con su respaldo.',
   'Rest of the day': 'Resto del día',
-  '01:00–04:00 and 06:00–10:00 UTC, Monday to Friday, excluding Chinese public holidays.':
-    '01:00–04:00 y 06:00–10:00 UTC, de lunes a viernes, excluyendo los feriados públicos chinos.',
-  'All other hours, including weekends and Chinese public holidays.':
-    'Todas las demás horas, incluidos fines de semana y feriados públicos chinos.',
+  '12:00–18:00 UTC, Monday to Friday.':
+    '12:00–18:00 UTC, de lunes a viernes.',
+  'All other hours, including weekends.':
+    'Todas las demás horas, incluidos los fines de semana.',
   Language: 'Idioma',
   'Language and region': 'Idioma y región',
   'Changes the language of the panel, menu and preferences':

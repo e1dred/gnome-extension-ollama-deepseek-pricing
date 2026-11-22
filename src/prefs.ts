@@ -15,7 +15,6 @@ import type {
   Terminology,
   TimeFormat,
 } from './types.js';
-import { HOLIDAY_DATA_UPDATED, yearsWithData } from './pricing/holidays.js';
 import { PRICES_AS_OF } from './pricing/prices.js';
 
 const PANEL_MODES: PanelMode[] = ['icon', 'status', 'countdown'];
@@ -23,9 +22,9 @@ const TIME_FORMATS: TimeFormat[] = ['system', '12h', '24h'];
 const TERMINOLOGIES: Terminology[] = ['plain', 'official'];
 const LANGUAGES: LanguageSetting[] = ['auto', 'en', 'es'];
 const DECIMAL_SEPARATORS: DecimalSeparatorSetting[] = ['auto', 'point', 'comma'];
-const PRICING_URL = 'https://api-docs.deepseek.com/quick_start/pricing';
+const PRICING_URL = 'https://ollama.com/pricing';
 
-export default class DeepSeekPricingPreferences extends ExtensionPreferences {
+export default class OllamaDeepSeekPricingPreferences extends ExtensionPreferences {
   private _window: Adw.PreferencesWindow | null = null;
   private _settings: Gio.Settings | null = null;
   private _pages: Adw.PreferencesPage[] = [];
@@ -128,14 +127,14 @@ export default class DeepSeekPricingPreferences extends ExtensionPreferences {
 
     const panelGroup = new Adw.PreferencesGroup({
       title: _('Panel'),
-      description: _('How the current DeepSeek price tier is shown in the top bar.'),
+      description: _('How the current Ollama Cloud price tier is shown in the top bar.'),
     });
     page.add(panelGroup);
 
     const modelRow = new Adw.ComboRow({
       title: _('Model'),
       subtitle: _('Rates shown in the popup menu'),
-      model: Gtk.StringList.new([_('DeepSeek Flash'), _('DeepSeek Pro')]),
+      model: Gtk.StringList.new([_('deepseek-v4.1-flash'), _('deepseek-v4-pro')]),
       selected: settings.get_string('model') === 'pro' ? 1 : 0,
     });
     modelRow.connect('notify::selected', () => {
@@ -219,22 +218,15 @@ export default class DeepSeekPricingPreferences extends ExtensionPreferences {
 
     const dataGroup = new Adw.PreferencesGroup({
       title: _('Data'),
-      description: _('Dates of the bundled rates and holiday calendar.'),
+      description: _('Dates of the bundled rates.'),
     });
     page.add(dataGroup);
 
     const priceRow = new Adw.ActionRow({
       title: _('Prices'),
-      subtitle: `${_('As of')} ${PRICES_AS_OF} · ${_('official DeepSeek rates')}`,
+      subtitle: `${_('As of')} ${PRICES_AS_OF} · ${_('official Ollama Cloud rates')}`,
     });
     dataGroup.add(priceRow);
-
-    const holidayYears = yearsWithData().join(', ');
-    const holidayRow = new Adw.ActionRow({
-      title: _('Chinese public holidays'),
-      subtitle: `${holidayYears} · ${_('updated')} ${HOLIDAY_DATA_UPDATED}`,
-    });
-    dataGroup.add(holidayRow);
 
     const linkRow = new Adw.ActionRow({
       title: _('Official pricing'),
@@ -254,21 +246,21 @@ export default class DeepSeekPricingPreferences extends ExtensionPreferences {
     aboutGroup.add(
       new Adw.ActionRow({
         title: _('Disclaimer'),
-        subtitle: _('Not affiliated with or endorsed by DeepSeek.'),
+        subtitle: _('Not affiliated with or endorsed by Ollama or DeepSeek.'),
       }),
     );
 
     aboutGroup.add(
       new Adw.ActionRow({
         title: _('Peak hours'),
-        subtitle: _('01:00–04:00 and 06:00–10:00 UTC, Monday to Friday, excluding Chinese public holidays.'),
+        subtitle: _('12:00–18:00 UTC, Monday to Friday.'),
       }),
     );
 
     aboutGroup.add(
       new Adw.ActionRow({
         title: _('Rest of the day'),
-        subtitle: _('All other hours, including weekends and Chinese public holidays.'),
+        subtitle: _('All other hours, including weekends.'),
       }),
     );
   }

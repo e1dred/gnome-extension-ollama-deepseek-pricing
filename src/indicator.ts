@@ -103,13 +103,13 @@ export class IndicatorController {
 
     const stack = new St.BoxLayout({
       orientation: Clutter.Orientation.VERTICAL,
-      style_class: 'deepseek-panel-stack',
+      style_class: 'ollama-ds-panel-stack',
       // El ButtonBox de GNOME Shell estira a su hijo a todo el alto de la
       // barra, así que un wrapper con BinLayout es lo que permite centrar
       // el bloque (icono/texto + progreso) verticalmente.
       y_align: Clutter.ActorAlign.CENTER,
     });
-    const content = new St.BoxLayout({ style_class: 'deepseek-panel-content' });
+    const content = new St.BoxLayout({ style_class: 'ollama-ds-panel-content' });
 
     this._icon = new St.Icon({
       gicon: this._cheapIcon,
@@ -119,7 +119,7 @@ export class IndicatorController {
     });
 
     this._progressFill = new St.Widget({
-      style_class: 'deepseek-progress-fill cheap',
+      style_class: 'ollama-ds-progress-fill cheap',
       width: 0,
       height: 2,
       // BinLayout solo respeta x_align en los hijos que expanden; sin esto
@@ -132,7 +132,7 @@ export class IndicatorController {
 
     this._progressTrack = new St.Widget({
       layout_manager: new Clutter.BinLayout(),
-      style_class: 'deepseek-progress-track',
+      style_class: 'ollama-ds-progress-track',
       height: 2,
       x_align: Clutter.ActorAlign.FILL,
     });
@@ -144,7 +144,7 @@ export class IndicatorController {
     );
 
     this._panelLabel = new St.Label({
-      style_class: 'deepseek-panel-label',
+      style_class: 'ollama-ds-panel-label',
       visible: false,
       y_align: Clutter.ActorAlign.CENTER,
     });
@@ -213,7 +213,7 @@ export class IndicatorController {
       this._lastPeak = peak;
       this._icon.gicon = peak ? this._peakIcon : this._cheapIcon;
       this._progressFill.style_class =
-        `deepseek-progress-fill ${peak ? 'peak' : 'cheap'}`;
+        `ollama-ds-progress-fill ${peak ? 'peak' : 'cheap'}`;
     }
 
     const total = status.nextChangeMs === null

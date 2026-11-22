@@ -7,7 +7,7 @@
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import * as Scripting from 'resource:///org/gnome/shell/ui/scripting.js';
 
-const UUID = 'deepseek-pricing@alarez777.github.io';
+const UUID = 'ollama-deepseek-pricing@local';
 // ExtensionState.ACTIVE has the same value in GNOME Shell 48-51.
 const ACTIVE = 1;
 const WAIT_TIMEOUT_MS = 10_000;
