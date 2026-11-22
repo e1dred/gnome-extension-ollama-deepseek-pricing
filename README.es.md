@@ -20,6 +20,12 @@ Extensión de GNOME Shell que muestra si los precios de los modelos DeepSeek de 
 
 ![Icono de la extensión](icons/whale-cheap.svg)
 
+## Capturas
+
+| Menú desplegado | Preferencias |
+|---|---|
+| ![Menú desplegado (valle, azul)](screenshots/popup.png) | ![Preferencias](screenshots/preferences.png) |
+
 ## Horario y precios
 
 Precios de los modelos DeepSeek de Ollama Cloud:

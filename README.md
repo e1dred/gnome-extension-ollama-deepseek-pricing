@@ -20,6 +20,12 @@ GNOME Shell extension that shows whether **Ollama Cloud's DeepSeek pricing** is 
 
 ![Extension icon](icons/whale-cheap.svg)
 
+## Screenshots
+
+| Popup | Preferences |
+|---|---|
+| ![Popup (off-peak, blue)](screenshots/popup.png) | ![Preferences](screenshots/preferences.png) |
+
 ## Schedule and prices
 
 Ollama Cloud's DeepSeek pricing:
