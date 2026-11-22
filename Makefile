@@ -1,4 +1,4 @@
-UUID := ollama-deepseek-pricing@local
+UUID := ollama-deepseek-pricing@e1dred
 NAME := ollama-deepseek-pricing
 DIST := dist
 EXTENSIONS_DIR := $(HOME)/.local/share/gnome-shell/extensions

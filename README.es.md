@@ -77,7 +77,7 @@ make install       # copia a ~/.local/share/gnome-shell/extensions/
 Luego:
 
 ```sh
-gnome-extensions enable ollama-deepseek-pricing@local
+gnome-extensions enable ollama-deepseek-pricing@e1dred
 ```
 
 En Wayland hay que cerrar sesión y volver a entrar **cada vez que instales o actualices**: GNOME Shell no recarga el código de una extensión en ejecución. En X11 puedes reiniciar el Shell con `Alt+F2` → `r`.
@@ -109,7 +109,7 @@ dbus-run-session -- gnome-shell --nested --wayland
 # GNOME 49+:
 dbus-run-session -- gnome-shell --devkit --wayland
 # en una terminal dentro de esa sesión:
-gnome-extensions enable ollama-deepseek-pricing@local
+gnome-extensions enable ollama-deepseek-pricing@e1dred
 ```
 
 `make test-shell` empaqueta la extensión y ejecuta `tests/shell/extension.js`

@@ -1,7 +1,8 @@
 {
   "name": "Ollama DeepSeek Pricing",
   "description": "Shows whether Ollama Cloud's DeepSeek pricing is currently peak or off-peak, with a 24-hour price timeline and the current rates.\n\nNot affiliated with or endorsed by Ollama or DeepSeek.",
-  "uuid": "ollama-deepseek-pricing@local",
+  "uuid": "ollama-deepseek-pricing@e1dred",
   "settings-schema": "org.gnome.shell.extensions.ollama-deepseek-pricing",
-  "shell-version": ["48", "49", "50", "51"]
+  "shell-version": ["48", "49", "50", "51"],
+  "url": "https://github.com/e1dred/gnome-extension-ollama-deepseek-pricing"
 }
