@@ -1,6 +1,6 @@
 {
   "name": "gnome-extension-ollama-deepseek-pricing",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "GNOME Shell extension showing Ollama Cloud peak/off-peak pricing for DeepSeek models",
   "private": true,
   "type": "module",

@@ -66,6 +66,17 @@ La interfaz está en español e inglés. En Preferencias → *Idioma y región*:
 
 ## Instalar
 
+### Desde una versión publicada (recomendado)
+
+Descarga `ollama-deepseek-pricing.zip` de la [última versión](https://github.com/e1dred/gnome-extension-ollama-deepseek-pricing/releases/latest) y ejecuta:
+
+```sh
+gnome-extensions install --force ollama-deepseek-pricing.zip
+gnome-extensions enable ollama-deepseek-pricing@e1dred
+```
+
+La aplicación Extension Manager instala el mismo zip con «Instalar desde archivo». Para desinstalar: `gnome-extensions uninstall ollama-deepseek-pricing@e1dred`.
+
 ### Desde el código fuente
 
 ```sh
